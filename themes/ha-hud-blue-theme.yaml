@@ -1,0 +1,153 @@
+# HUD Blue theme for Home Assistant
+HUD Blue:
+  # ---- Core palette ----
+  primary-color: "#00d4ff"
+  accent-color: "#ffb000"
+  rgb-primary-color: "0, 212, 255"
+  rgb-accent-color: "255, 176, 0"
+  light-primary-color: "#7cf9ff"
+  dark-primary-color: "#0094b8"
+
+  # ---- Backgrounds ----
+  primary-background-color: "#05080d"
+  secondary-background-color: "#0a1119"
+  # Holographic room: glow from above, faint scanlines, a fine grid, and a dark vignette.
+  lovelace-background: >-
+    radial-gradient(ellipse at 50% -10%, rgba(0, 212, 255, 0.22) 0%, rgba(5, 8, 13, 0) 60%),
+    radial-gradient(ellipse at 50% 120%, rgba(0, 140, 200, 0.12) 0%, rgba(5, 8, 13, 0) 55%),
+    repeating-linear-gradient(0deg, rgba(0, 212, 255, 0.025) 0px, rgba(0, 212, 255, 0.025) 1px, transparent 1px, transparent 3px),
+    repeating-linear-gradient(0deg, rgba(0, 212, 255, 0.05) 0px, rgba(0, 212, 255, 0.05) 1px, transparent 1px, transparent 64px),
+    repeating-linear-gradient(90deg, rgba(0, 212, 255, 0.05) 0px, rgba(0, 212, 255, 0.05) 1px, transparent 1px, transparent 64px),
+    #03060a fixed
+
+  # ---- Cards ----
+  # Every card gets glowing HUD corner brackets (drawn as background layers) over a glassy fill.
+  card-background-color: "rgba(6, 18, 28, 0.86)"
+  ha-card-background: >-
+    linear-gradient(#00d4ff, #00d4ff) top left / 16px 2px no-repeat,
+    linear-gradient(#00d4ff, #00d4ff) top left / 2px 16px no-repeat,
+    linear-gradient(#00d4ff, #00d4ff) top right / 16px 2px no-repeat,
+    linear-gradient(#00d4ff, #00d4ff) top right / 2px 16px no-repeat,
+    linear-gradient(#00d4ff, #00d4ff) bottom left / 16px 2px no-repeat,
+    linear-gradient(#00d4ff, #00d4ff) bottom left / 2px 16px no-repeat,
+    linear-gradient(#00d4ff, #00d4ff) bottom right / 16px 2px no-repeat,
+    linear-gradient(#00d4ff, #00d4ff) bottom right / 2px 16px no-repeat,
+    linear-gradient(135deg, rgba(0, 212, 255, 0.10) 0%, rgba(0, 212, 255, 0) 45%),
+    rgba(4, 14, 22, 0.80)
+  rgb-card-background-color: "6, 18, 28"
+  ha-card-border-color: "rgba(0, 212, 255, 0.28)"
+  ha-card-border-width: "1px"
+  ha-card-border-radius: "2px"
+  ha-card-box-shadow: "0 0 18px rgba(0, 212, 255, 0.18), inset 0 0 26px rgba(0, 212, 255, 0.06)"
+  ha-card-header-color: "#00d4ff"
+  ha-card-header-font-family: "'Orbitron', 'Rajdhani', Roboto, sans-serif"
+
+  # ---- Text ----
+  primary-text-color: "#d9f6ff"
+  rgb-primary-text-color: "217, 246, 255"
+  secondary-text-color: "#7fb8cc"
+  disabled-text-color: "#3d5a66"
+  text-primary-color: "#03141b"
+  divider-color: "rgba(0, 212, 255, 0.22)"
+  primary-font-family: "'Rajdhani', Roboto, 'Noto Sans', sans-serif"
+  paper-font-common-base_-_font-family: "'Rajdhani', Roboto, 'Noto Sans', sans-serif"
+  ha-font-family-body: "'Rajdhani', Roboto, 'Noto Sans', sans-serif"
+  ha-font-family-heading: "'Orbitron', 'Rajdhani', Roboto, sans-serif"
+
+  # ---- Header and sidebar ----
+  app-header-background-color: "rgba(4, 8, 12, 0.92)"
+  app-header-text-color: "#00d4ff"
+  app-header-selection-bar-color: "#00d4ff"
+  app-header-border-bottom: "1px solid rgba(0, 212, 255, 0.4)"
+  sidebar-background-color: "#04070b"
+  sidebar-text-color: "#7fb8cc"
+  sidebar-icon-color: "#4fa9c4"
+  sidebar-selected-text-color: "#00d4ff"
+  sidebar-selected-icon-color: "#00d4ff"
+  sidebar-menu-button-text-color: "#00d4ff"
+
+  # ---- Icons and states ----
+  state-icon-color: "#2fb8db"
+  paper-item-icon-color: "#2fb8db"
+  state-icon-active-color: "#7cf9ff"
+  paper-item-icon-active-color: "#7cf9ff"
+  state-active-color: "#7cf9ff"
+  state-on-color: "#7cf9ff"
+  state-off-color: "#3d5a66"
+  state-inactive-color: "#3d5a66"
+  state-unavailable-color: "#ff3b5c"
+  state-light-active-color: "#ffd166"
+  state-climate-heat-color: "#ff7a45"
+  state-climate-cool-color: "#00d4ff"
+  state-lock-locked-color: "#00ffa3"
+  state-lock-unlocked-color: "#ffb000"
+  state-lock-jammed-color: "#ff3b5c"
+
+  # ---- Status colors ----
+  error-color: "#ff3b5c"
+  warning-color: "#ffb000"
+  success-color: "#00ffa3"
+  info-color: "#00d4ff"
+
+  # ---- Controls ----
+  switch-checked-color: "#00d4ff"
+  switch-checked-button-color: "#7cf9ff"
+  switch-checked-track-color: "#0094b8"
+  switch-unchecked-button-color: "#3d5a66"
+  switch-unchecked-track-color: "#13222c"
+  slider-color: "#00d4ff"
+  slider-bar-color: "rgba(0, 212, 255, 0.25)"
+  input-fill-color: "rgba(0, 212, 255, 0.06)"
+  input-ink-color: "#d9f6ff"
+  input-label-ink-color: "#7fb8cc"
+  input-idle-line-color: "rgba(0, 212, 255, 0.35)"
+  input-hover-line-color: "#00d4ff"
+  input-disabled-fill-color: "rgba(0, 212, 255, 0.03)"
+  mdc-text-field-fill-color: "rgba(0, 212, 255, 0.06)"
+  mdc-text-field-ink-color: "#d9f6ff"
+  mdc-text-field-label-ink-color: "#7fb8cc"
+  mdc-text-field-idle-line-color: "rgba(0, 212, 255, 0.35)"
+  mdc-text-field-hover-line-color: "#00d4ff"
+  ha-color-form-background: "rgba(0, 212, 255, 0.06)"
+  ha-color-form-background-hover: "rgba(0, 212, 255, 0.10)"
+  mdc-theme-primary: "#00d4ff"
+  mdc-theme-secondary: "#ffb000"
+  mdc-theme-surface: "#07101a"
+  mdc-dialog-scrim-color: "rgba(0, 0, 0, 0.7)"
+  ha-dialog-surface-background: "#07101a"
+
+  # ---- Tables, chips, badges ----
+  table-row-background-color: "rgba(8, 20, 30, 0.6)"
+  table-row-alternative-background-color: "rgba(0, 212, 255, 0.04)"
+  label-badge-background-color: "#07101a"
+  label-badge-text-color: "#d9f6ff"
+  label-badge-red: "#ff3b5c"
+  label-badge-blue: "#00d4ff"
+  label-badge-green: "#00ffa3"
+  label-badge-yellow: "#ffb000"
+
+  # ---- Map markers (dark fill so the light text is readable) ----
+  ha-marker-background: "#06131d"
+  ha-marker-font-size: "20px"
+  # Grouped (overlapping) markers use this neutral fill; keep it dark too.
+  ha-color-fill-neutral-quiet-resting: "#0b1e2a"
+
+  # ---- card-mod (theme-wide styling; needs card-mod loaded via frontend extra_module_url) ----
+  card-mod-theme: HUD Blue
+  card-mod-card: |
+    ha-card {
+      transition: box-shadow 0.3s ease, border-color 0.3s ease;
+    }
+    ha-card:hover {
+      border-color: rgba(0, 212, 255, 0.75) !important;
+      box-shadow: 0 0 24px rgba(0, 212, 255, 0.45), inset 0 0 28px rgba(0, 212, 255, 0.10) !important;
+    }
+
+  # ---- Mushroom cards ----
+  mush-card-primary-font-weight: "600"
+  mush-card-secondary-font-weight: "500"
+  mush-icon-border-radius: "6px"
+  mush-control-border-radius: "6px"
+  mush-chip-background: "rgba(8, 20, 30, 0.78)"
+  mush-chip-border-color: "rgba(0, 212, 255, 0.45)"
+  mush-chip-border-width: "1px"
