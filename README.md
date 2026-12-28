@@ -1,0 +1,147 @@
+# HUD Blue: a theme for Home Assistant
+
+A cyan hologram look with glowing corner brackets and a faint grid. It comes with a header card, room cards and a theme picker in the same style.
+
+![The HUD Blue theme](docs/preview.jpg)
+
+- Round temperature gauge with spinning rings
+- Scan lines and glow on every card
+
+## What you need
+
+- A recent Home Assistant. The gauges and button styles use CSS container style queries, so use an up-to-date browser or app.
+- Optional: [card-mod](https://github.com/thomasloven/lovelace-card-mod). It adds hover glow and restyles Home Assistant's own tiles in some themes.
+- Optional: [Mushroom](https://github.com/piitaya/lovelace-mushroom). The themes include colors for its cards.
+
+## Install
+
+There are two parts: the **script** (cards and backgrounds) and the **theme file** (colors). You need both.
+
+### 1. The script
+
+**With HACS**
+
+1. Open HACS, then the three-dot menu, then **Custom repositories**.
+2. Paste this repository's address, choose the type **Dashboard**, and add it.
+3. Find **HUD Blue theme** and download it. HACS adds the resource for you.
+
+**By hand**
+
+1. Copy `dist/ha-hud-blue-theme.js` to `/config/www/ha-hud-blue-theme.js`.
+2. Go to **Settings > Dashboards > three-dot menu > Resources** and add `/local/ha-hud-blue-theme.js` as a **JavaScript module**. If you don't see Resources, turn on advanced mode in your user profile.
+
+### 2. The theme file
+
+HACS does not copy this file, so do it by hand:
+
+1. Copy `themes/ha-hud-blue-theme.yaml` to `/config/themes/ha-hud-blue-theme.yaml`.
+2. Make sure `configuration.yaml` has these lines:
+
+   ```yaml
+   frontend:
+     themes: !include_dir_merge_named themes
+   ```
+
+3. If you had to add them, restart Home Assistant. Otherwise run the action `frontend.reload_themes`.
+4. Reload the page.
+
+## Turn it on
+
+Add the picker to any dashboard, then tap **HUD Blue**:
+
+```yaml
+type: custom:htp-theme-card
+preview: true
+```
+
+The choice is saved in the browser, for each user, so changing the theme on a wall tablet does not change it on your phone. Choosing a theme in your Home Assistant profile also works, and replaces the choice made with the picker.
+
+**More themes in this style:** Starship, Code Rain, Red Armor and Game Day. Each has its own repository. You can install several; the picker lists the ones you have. Keep them all up to date, because they share the same cards.
+
+## Cards
+
+### Header: `custom:htp-hud-card`
+
+```yaml
+type: custom:htp-hud-card
+outside: sensor.outdoor_temperature
+climate: climate.thermostat
+locks:
+  - lock.front_door
+  - lock.back_door
+people:
+  - person.alex
+```
+
+| Option | What it does |
+|---|---|
+| `outside` | Temperature sensor shown in the round gauge |
+| `climate` | Thermostat, for the Inside and HVAC readouts |
+| `locks` | List of locks; shows "Secured" or how many are unlocked |
+| `people` | List of people; shows Home, Away or the zone |
+| `work` | Optional zone names that should read "Work", such as `person.alex: Office` |
+| `alarm` | Alarm panel entity |
+| `vacation` | An `input_boolean`; adds a button that needs two taps to switch |
+| `battery`, `battery_charging`, `battery_name` | Battery sensor, charging sensor and label, for a wall tablet for example |
+| `climate_box` | Extra box for another room or a greenhouse: `name`, `icon`, `temperature`, `humidity`, `battery` |
+| `name` | Name used in the greeting; normally your own first name |
+
+### Lights by room: `custom:htp-rooms-card`
+
+Tap a room to open its switches.
+
+```yaml
+type: custom:htp-rooms-card
+title: Lights
+icon: mdi:lightbulb-group
+all_tiles: true
+all_skip:
+  - switch.aquarium
+rooms:
+  - name: Kitchen
+    icon: mdi:silverware-fork-knife
+    entities:
+      - entity: light.kitchen
+        name: Ceiling
+      - entity: fan.kitchen
+        name: Fan
+        icon: mdi:fan
+```
+
+`all_tiles` adds ALL ON and ALL OFF buttons. They act on the **first tap**, on everything in the card except fans and whatever you list in `all_skip`.
+
+### One room: `custom:htp-room-card`
+
+```yaml
+type: custom:htp-room-card
+name: Bedroom
+icon: mdi:bed
+entities:
+  - entity: light.bedroom
+    name: Ceiling
+```
+
+### Frame for other cards: `custom:htp-panel-card`
+
+```yaml
+type: custom:htp-panel-card
+title: Doors
+icon: mdi:shield-home
+cards:
+  - type: tile
+    entity: lock.front_door
+```
+
+## Good to know
+
+- **Fonts** come from Google Fonts, so each browser contacts Google when it loads them. Without internet access, the theme uses standard fonts.
+- **Colors** can be changed: they are the `htp-` values in the theme file.
+
+## Something looks wrong
+
+- **"Custom element doesn't exist":** the script isn't loaded. Check the resource, then reload the page without the cache (Ctrl+F5).
+- **The picker says "No themes found":** the theme file isn't loaded. Check step 2.
+
+## License
+
+[MIT](LICENSE). This is a fan-made project and is not connected to any film, TV show or sports team.
